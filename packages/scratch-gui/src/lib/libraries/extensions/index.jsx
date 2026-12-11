@@ -74,6 +74,12 @@ import esp32eduina219IconURL from './esp32eduina219/esp32eduina219.svg';
 import esp32eduina219InsetIconURL from './esp32eduina219/esp32eduina219-small.svg';
 import esp32edui2cIconURL from './esp32edui2c/esp32edui2c.svg';
 import esp32edui2cInsetIconURL from './esp32edui2c/esp32edui2c-small.svg';
+import esp32eduarmIconURL from './esp32eduarm/esp32eduarm.svg';
+import esp32eduarmInsetIconURL from './esp32eduarm/esp32eduarm-small.svg';
+import esp32edujoystickIconURL from './esp32edujoystick/esp32edujoystick.svg';
+import esp32edujoystickInsetIconURL from './esp32edujoystick/esp32edujoystick-small.svg';
+import esp32edubuzzerIconURL from './esp32edubuzzer/esp32edubuzzer.svg';
+import esp32edubuzzerInsetIconURL from './esp32edubuzzer/esp32edubuzzer-small.svg';
 // ESP32_EDUCATION_V02_IMPORT_END
 export default [
     // ESP32_EDUCATION_V02_CARD_BEGIN
@@ -311,6 +317,66 @@ export default [
             defaultMessage="Find device addresses on the shared I2C bus."
             description="ESP32 extension description"
             id="gui.extension.esp32edui2c.description"
+        />,
+        featured: true,
+        disabled: false,
+        bluetoothRequired: false,
+        internetConnectionRequired: false
+    },
+    {
+        name: <FormattedMessage
+            defaultMessage="ESP32 Robot Arm"
+            description="eArm extension"
+            id="gui.extension.esp32eduarm.name"
+        />,
+        extensionId: 'esp32eduarm',
+        collaborator: 'davinichi',
+        iconURL: esp32eduarmIconURL,
+        insetIconURL: esp32eduarmInsetIconURL,
+        description: <FormattedMessage
+            defaultMessage="Control the four eArm servos independently. Requires eArm Preview 2."
+            description="eArm extension description"
+            id="gui.extension.esp32eduarm.description"
+        />,
+        featured: true,
+        disabled: false,
+        bluetoothRequired: false,
+        internetConnectionRequired: false
+    },
+    {
+        name: <FormattedMessage
+            defaultMessage="ESP32 Joystick"
+            description="eArm extension"
+            id="gui.extension.esp32edujoystick.name"
+        />,
+        extensionId: 'esp32edujoystick',
+        collaborator: 'davinichi',
+        iconURL: esp32edujoystickIconURL,
+        insetIconURL: esp32edujoystickInsetIconURL,
+        description: <FormattedMessage
+            defaultMessage="Read the two eArm joysticks and buttons without automatic motor control."
+            description="eArm extension description"
+            id="gui.extension.esp32edujoystick.description"
+        />,
+        featured: true,
+        disabled: false,
+        bluetoothRequired: false,
+        internetConnectionRequired: false
+    },
+    {
+        name: <FormattedMessage
+            defaultMessage="ESP32 Buzzer"
+            description="eArm extension"
+            id="gui.extension.esp32edubuzzer.name"
+        />,
+        extensionId: 'esp32edubuzzer',
+        collaborator: 'davinichi',
+        iconURL: esp32edubuzzerIconURL,
+        insetIconURL: esp32edubuzzerInsetIconURL,
+        description: <FormattedMessage
+            defaultMessage="Start or stop the eArm buzzer independently."
+            description="eArm extension description"
+            id="gui.extension.esp32edubuzzer.description"
         />,
         featured: true,
         disabled: false,

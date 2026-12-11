@@ -26,6 +26,9 @@ const builtinExtensions = {
     esp32eduina219: () => require('../extensions/scratch3_esp32eduina219'),
     esp32edui2c: () => require('../extensions/scratch3_esp32edui2c'),
     esp32edudata: () => require('../extensions/scratch3_esp32edudata'),
+    esp32eduarm: () => require('../extensions/scratch3_esp32eduarm'),
+    esp32edujoystick: () => require('../extensions/scratch3_esp32edujoystick'),
+    esp32edubuzzer: () => require('../extensions/scratch3_esp32edubuzzer'),
     // ESP32_EDUCATION_V02_END
     pen: () => require('../extensions/scratch3_pen'),
     wedo2: () => require('../extensions/scratch3_wedo2'),

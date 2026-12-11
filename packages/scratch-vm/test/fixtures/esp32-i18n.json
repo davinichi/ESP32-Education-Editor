@@ -153,6 +153,52 @@
                 "found": "I2C address [ADDRESS] found?"
             },
             "card": "Find device addresses on the shared I2C bus."
+        },
+        "esp32eduarm": {
+            "name": "ESP32 Robot Arm",
+            "blocks": {
+                "enable": "enable robot arm",
+                "disable": "disable robot arm and release all servos",
+                "setAngle": "set servo [AXIS] to [ANGLE] degrees",
+                "stop": "stop robot arm movement and hold",
+                "release": "release servo [AXIS]",
+                "releaseAll": "release all robot arm servos",
+                "commandedAngle": "servo [AXIS] commanded angle",
+                "targetAngle": "servo [AXIS] target angle",
+                "attached": "servo [AXIS] holding?",
+                "result": "robot arm last result"
+            },
+            "menus": {
+                "A": "A (base / GPIO4)",
+                "B": "B (upper arm / GPIO5)",
+                "C": "C (forearm / GPIO6)",
+                "D": "D (gripper / GPIO7)"
+            },
+            "card": "Control the four eArm servos independently. Requires eArm Preview 2."
+        },
+        "esp32edujoystick": {
+            "name": "ESP32 Joystick",
+            "blocks": {
+                "axis": "[SIDE] joystick [DIRECTION] axis (0-4095)",
+                "button": "[SIDE] joystick button pressed?",
+                "result": "joystick last result"
+            },
+            "menus": {
+                "L": "left",
+                "R": "right",
+                "X": "X",
+                "Y": "Y"
+            },
+            "card": "Read the two eArm joysticks and buttons without automatic motor control."
+        },
+        "esp32edubuzzer": {
+            "name": "ESP32 Buzzer",
+            "blocks": {
+                "beep": "start buzzer for [MS] ms",
+                "off": "stop buzzer",
+                "result": "buzzer last result"
+            },
+            "card": "Start or stop the eArm buzzer independently."
         }
     },
     "baseline": {
@@ -1141,6 +1187,228 @@
                     ]
                 }
             }
+        },
+        "esp32eduarm": {
+            "id": "esp32eduarm",
+            "name": "ESP32 ロボットアーム",
+            "color1": "#9966CC",
+            "color2": "#794DA3",
+            "color3": "#62408B",
+            "blocks": [
+                {
+                    "opcode": "enable",
+                    "blockType": "command",
+                    "text": "ロボットアームの動作を許可する"
+                },
+                {
+                    "opcode": "disable",
+                    "blockType": "command",
+                    "text": "ロボットアームの動作を禁止して全サーボを解放する"
+                },
+                {
+                    "opcode": "setAngle",
+                    "blockType": "command",
+                    "text": "サーボ [AXIS] の角度を [ANGLE] 度にする",
+                    "arguments": {
+                        "AXIS": {
+                            "type": "string",
+                            "menu": "axes",
+                            "defaultValue": "A"
+                        },
+                        "ANGLE": {
+                            "type": "number",
+                            "defaultValue": 90
+                        }
+                    }
+                },
+                {
+                    "opcode": "stop",
+                    "blockType": "command",
+                    "text": "ロボットアームの移動を止めて保持する"
+                },
+                {
+                    "opcode": "release",
+                    "blockType": "command",
+                    "text": "サーボ [AXIS] の保持を解除する",
+                    "arguments": {
+                        "AXIS": {
+                            "type": "string",
+                            "menu": "axes",
+                            "defaultValue": "A"
+                        }
+                    }
+                },
+                {
+                    "opcode": "releaseAll",
+                    "blockType": "command",
+                    "text": "全サーボの保持を解除する"
+                },
+                {
+                    "opcode": "commandedAngle",
+                    "blockType": "reporter",
+                    "text": "サーボ [AXIS] の現在の指令角度",
+                    "arguments": {
+                        "AXIS": {
+                            "type": "string",
+                            "menu": "axes",
+                            "defaultValue": "A"
+                        }
+                    }
+                },
+                {
+                    "opcode": "targetAngle",
+                    "blockType": "reporter",
+                    "text": "サーボ [AXIS] の目標角度",
+                    "arguments": {
+                        "AXIS": {
+                            "type": "string",
+                            "menu": "axes",
+                            "defaultValue": "A"
+                        }
+                    }
+                },
+                {
+                    "opcode": "attached",
+                    "blockType": "Boolean",
+                    "text": "サーボ [AXIS] は保持指令中？",
+                    "arguments": {
+                        "AXIS": {
+                            "type": "string",
+                            "menu": "axes",
+                            "defaultValue": "A"
+                        }
+                    }
+                },
+                {
+                    "opcode": "result",
+                    "blockType": "reporter",
+                    "text": "ロボットアームの最終処理結果"
+                }
+            ],
+            "menus": {
+                "axes": {
+                    "acceptReporters": false,
+                    "items": [
+                        {
+                            "text": "A（台座・GPIO4）",
+                            "value": "A"
+                        },
+                        {
+                            "text": "B（上腕・GPIO5）",
+                            "value": "B"
+                        },
+                        {
+                            "text": "C（前腕・GPIO6）",
+                            "value": "C"
+                        },
+                        {
+                            "text": "D（グリッパー・GPIO7）",
+                            "value": "D"
+                        }
+                    ]
+                }
+            }
+        },
+        "esp32edujoystick": {
+            "id": "esp32edujoystick",
+            "name": "ESP32 ジョイスティック",
+            "color1": "#0F9F9A",
+            "color2": "#087D79",
+            "color3": "#06645F",
+            "blocks": [
+                {
+                    "opcode": "axis",
+                    "blockType": "reporter",
+                    "text": "[SIDE] ジョイスティックの [DIRECTION] 軸の値（0～4095）",
+                    "arguments": {
+                        "SIDE": {
+                            "type": "string",
+                            "menu": "sides",
+                            "defaultValue": "L"
+                        },
+                        "DIRECTION": {
+                            "type": "string",
+                            "menu": "directions",
+                            "defaultValue": "X"
+                        }
+                    }
+                },
+                {
+                    "opcode": "button",
+                    "blockType": "Boolean",
+                    "text": "[SIDE] ジョイスティックのボタンが押された？",
+                    "arguments": {
+                        "SIDE": {
+                            "type": "string",
+                            "menu": "sides",
+                            "defaultValue": "L"
+                        }
+                    }
+                },
+                {
+                    "opcode": "result",
+                    "blockType": "reporter",
+                    "text": "ジョイスティックの最終処理結果"
+                }
+            ],
+            "menus": {
+                "sides": {
+                    "acceptReporters": false,
+                    "items": [
+                        {
+                            "text": "左",
+                            "value": "L"
+                        },
+                        {
+                            "text": "右",
+                            "value": "R"
+                        }
+                    ]
+                },
+                "directions": {
+                    "acceptReporters": false,
+                    "items": [
+                        {
+                            "text": "X",
+                            "value": "X"
+                        },
+                        {
+                            "text": "Y",
+                            "value": "Y"
+                        }
+                    ]
+                }
+            }
+        },
+        "esp32edubuzzer": {
+            "id": "esp32edubuzzer",
+            "name": "ESP32 ブザー",
+            "color1": "#D97706",
+            "color2": "#B45309",
+            "color3": "#92400E",
+            "blocks": [
+                {
+                    "opcode": "beep",
+                    "blockType": "command",
+                    "text": "ブザーを [MS] ミリ秒鳴らし始める",
+                    "arguments": {
+                        "MS": {
+                            "type": "number",
+                            "defaultValue": 500
+                        }
+                    }
+                },
+                {
+                    "opcode": "off",
+                    "blockType": "command",
+                    "text": "ブザーを止める"
+                },
+                {
+                    "opcode": "result",
+                    "blockType": "reporter",
+                    "text": "ブザーの最終処理結果"
+                }
+            ]
         }
     },
     "japanese": {
@@ -1258,6 +1526,39 @@
         "gui.extension.esp32eduina219.name": "ESP32 INA219",
         "gui.extension.esp32eduina219.description": "INA219でバス電圧・電流・電力を測定します。",
         "gui.extension.esp32edui2c.name": "ESP32 I2Cスキャナー",
-        "gui.extension.esp32edui2c.description": "共通I2Cバスに接続したデバイスのアドレスを調べます。"
+        "gui.extension.esp32edui2c.description": "共通I2Cバスに接続したデバイスのアドレスを調べます。",
+        "esp32eduarm.name": "ESP32 ロボットアーム",
+        "esp32eduarm.enable": "ロボットアームの動作を許可する",
+        "esp32eduarm.disable": "ロボットアームの動作を禁止して全サーボを解放する",
+        "esp32eduarm.setAngle": "サーボ [AXIS] の角度を [ANGLE] 度にする",
+        "esp32eduarm.stop": "ロボットアームの移動を止めて保持する",
+        "esp32eduarm.release": "サーボ [AXIS] の保持を解除する",
+        "esp32eduarm.releaseAll": "全サーボの保持を解除する",
+        "esp32eduarm.commandedAngle": "サーボ [AXIS] の現在の指令角度",
+        "esp32eduarm.targetAngle": "サーボ [AXIS] の目標角度",
+        "esp32eduarm.attached": "サーボ [AXIS] は保持指令中？",
+        "esp32eduarm.result": "ロボットアームの最終処理結果",
+        "esp32eduarm.menu.axes.A": "A（台座・GPIO4）",
+        "esp32eduarm.menu.axes.B": "B（上腕・GPIO5）",
+        "esp32eduarm.menu.axes.C": "C（前腕・GPIO6）",
+        "esp32eduarm.menu.axes.D": "D（グリッパー・GPIO7）",
+        "gui.extension.esp32eduarm.name": "ESP32 ロボットアーム",
+        "gui.extension.esp32eduarm.description": "eArmの4個のサーボを個別に制御します。eArm Preview 2専用です。",
+        "esp32edujoystick.name": "ESP32 ジョイスティック",
+        "esp32edujoystick.axis": "[SIDE] ジョイスティックの [DIRECTION] 軸の値（0～4095）",
+        "esp32edujoystick.button": "[SIDE] ジョイスティックのボタンが押された？",
+        "esp32edujoystick.result": "ジョイスティックの最終処理結果",
+        "esp32edujoystick.menu.sides.L": "左",
+        "esp32edujoystick.menu.sides.R": "右",
+        "esp32edujoystick.menu.directions.X": "X",
+        "esp32edujoystick.menu.directions.Y": "Y",
+        "gui.extension.esp32edujoystick.name": "ESP32 ジョイスティック",
+        "gui.extension.esp32edujoystick.description": "eArmの左右のジョイスティックとボタンを読み取ります。サーボとは自動連動しません。",
+        "esp32edubuzzer.name": "ESP32 ブザー",
+        "esp32edubuzzer.beep": "ブザーを [MS] ミリ秒鳴らし始める",
+        "esp32edubuzzer.off": "ブザーを止める",
+        "esp32edubuzzer.result": "ブザーの最終処理結果",
+        "gui.extension.esp32edubuzzer.name": "ESP32 ブザー",
+        "gui.extension.esp32edubuzzer.description": "eArmのブザーを指定時間鳴らしたり、停止したりします。"
     }
 }
