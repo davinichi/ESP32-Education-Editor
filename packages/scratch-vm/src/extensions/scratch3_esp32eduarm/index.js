@@ -1,4 +1,4 @@
-/** eArm Preview 2 - ESP32 Robot Arm. */
+/** eArm Preview 2/3 - ESP32 Robot Arm. */
 const ArgumentType = require('../../extension-support/argument-type');
 const BlockType = require('../../extension-support/block-type');
 const formatMessage = require('format-message');
@@ -14,7 +14,7 @@ class Scratch3ESP32ArmBlocks {
             id: 'esp32eduarm',
             name: formatMessage({
                 id: 'esp32eduarm.name',
-                default: "ESP32 Robot Arm",
+                default: 'ESP32 Robot Arm',
                 description: 'eArm Education block'
             }),
             color1: '#9966CC',
@@ -26,7 +26,7 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32eduarm.enable',
-                        default: "enable robot arm",
+                        default: 'enable robot arm',
                         description: 'eArm Education block'
                     })
                 },
@@ -35,7 +35,7 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32eduarm.disable',
-                        default: "disable robot arm and release all servos",
+                        default: 'disable robot arm and release all servos',
                         description: 'eArm Education block'
                     })
                 },
@@ -44,11 +44,11 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32eduarm.setAngle',
-                        default: "set servo [AXIS] to [ANGLE] degrees",
+                        default: 'set servo [AXIS] to [ANGLE] degrees',
                         description: 'eArm Education block'
                     }),
                     arguments: {
-                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: "A"},
+                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: 'A'},
                         ANGLE: {type: ArgumentType.NUMBER, defaultValue: 90}
                     }
                 },
@@ -57,7 +57,7 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32eduarm.stop',
-                        default: "stop robot arm movement and hold",
+                        default: 'stop robot arm movement and hold',
                         description: 'eArm Education block'
                     })
                 },
@@ -66,11 +66,11 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32eduarm.release',
-                        default: "release servo [AXIS]",
+                        default: 'release servo [AXIS]',
                         description: 'eArm Education block'
                     }),
                     arguments: {
-                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: "A"}
+                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: 'A'}
                     }
                 },
                 {
@@ -78,7 +78,7 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32eduarm.releaseAll',
-                        default: "release all robot arm servos",
+                        default: 'release all robot arm servos',
                         description: 'eArm Education block'
                     })
                 },
@@ -87,11 +87,11 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'esp32eduarm.commandedAngle',
-                        default: "servo [AXIS] commanded angle",
+                        default: 'servo [AXIS] commanded angle',
                         description: 'eArm Education block'
                     }),
                     arguments: {
-                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: "A"}
+                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: 'A'}
                     }
                 },
                 {
@@ -99,11 +99,11 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'esp32eduarm.targetAngle',
-                        default: "servo [AXIS] target angle",
+                        default: 'servo [AXIS] target angle',
                         description: 'eArm Education block'
                     }),
                     arguments: {
-                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: "A"}
+                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: 'A'}
                     }
                 },
                 {
@@ -111,11 +111,11 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.BOOLEAN,
                     text: formatMessage({
                         id: 'esp32eduarm.attached',
-                        default: "servo [AXIS] holding?",
+                        default: 'servo [AXIS] holding?',
                         description: 'eArm Education block'
                     }),
                     arguments: {
-                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: "A"}
+                        AXIS: {type: ArgumentType.STRING, menu: 'axes', defaultValue: 'A'}
                     }
                 },
                 {
@@ -123,7 +123,7 @@ class Scratch3ESP32ArmBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'esp32eduarm.result',
-                        default: "robot arm last result",
+                        default: 'robot arm last result',
                         description: 'eArm Education block'
                     })
                 }
@@ -132,26 +132,38 @@ class Scratch3ESP32ArmBlocks {
                 axes: {
                     acceptReporters: false,
                     items: [
-                        {text: formatMessage({
-                            id: 'esp32eduarm.menu.axes.A',
-                            default: "A (base / GPIO4)",
-                            description: 'eArm Education block'
-                        }), value: 'A'},
-                        {text: formatMessage({
-                            id: 'esp32eduarm.menu.axes.B',
-                            default: "B (upper arm / GPIO5)",
-                            description: 'eArm Education block'
-                        }), value: 'B'},
-                        {text: formatMessage({
-                            id: 'esp32eduarm.menu.axes.C',
-                            default: "C (forearm / GPIO6)",
-                            description: 'eArm Education block'
-                        }), value: 'C'},
-                        {text: formatMessage({
-                            id: 'esp32eduarm.menu.axes.D',
-                            default: "D (gripper / GPIO7)",
-                            description: 'eArm Education block'
-                        }), value: 'D'}
+                        {
+                            text: formatMessage({
+                                id: 'esp32eduarm.menu.axes.A',
+                                default: 'A (base / GPIO4)',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'A'
+                        },
+                        {
+                            text: formatMessage({
+                                id: 'esp32eduarm.menu.axes.B',
+                                default: 'B (upper arm / GPIO5)',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'B'
+                        },
+                        {
+                            text: formatMessage({
+                                id: 'esp32eduarm.menu.axes.C',
+                                default: 'C (forearm / GPIO6)',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'C'
+                        },
+                        {
+                            text: formatMessage({
+                                id: 'esp32eduarm.menu.axes.D',
+                                default: 'D (gripper / GPIO7)',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'D'
+                        }
                     ]
                 }
             }

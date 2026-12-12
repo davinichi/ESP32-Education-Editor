@@ -33,7 +33,7 @@ A/B/Cの上下限は各5度内側。Dは把持機能のため0度を許可し、
 
 ## Editorとの互換性
 
-公開中のeArm Editor Preview 1はFirmware Preview 2のバージョンおよび旧角度範囲を厳密にチェックしている。Preview 3はそのままでは操作できない。本試験はシリアルモニターを使用する。Editorの対応版は別途必要。
+eArm Editor Preview 2（開発版）はFirmware Preview 2/3ごとに対応する角度範囲を確認する。旧Editor Preview 1ではPreview 3を操作できない。シリアルモニターまたは対応Editorで実機試験する。
 
 ## 検証状況
 

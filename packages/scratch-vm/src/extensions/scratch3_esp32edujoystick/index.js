@@ -1,4 +1,4 @@
-/** eArm Preview 2 - ESP32 Joystick. */
+/** eArm Preview 2/3 - ESP32 Joystick. */
 const ArgumentType = require('../../extension-support/argument-type');
 const BlockType = require('../../extension-support/block-type');
 const formatMessage = require('format-message');
@@ -14,7 +14,7 @@ class Scratch3ESP32JoystickBlocks {
             id: 'esp32edujoystick',
             name: formatMessage({
                 id: 'esp32edujoystick.name',
-                default: "ESP32 Joystick",
+                default: 'ESP32 Joystick',
                 description: 'eArm Education block'
             }),
             color1: '#0F9F9A',
@@ -26,12 +26,12 @@ class Scratch3ESP32JoystickBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'esp32edujoystick.axis',
-                        default: "[SIDE] joystick [DIRECTION] axis (0-4095)",
+                        default: '[SIDE] joystick [DIRECTION] axis (0-4095)',
                         description: 'eArm Education block'
                     }),
                     arguments: {
-                        SIDE: {type: ArgumentType.STRING, menu: 'sides', defaultValue: "L"},
-                        DIRECTION: {type: ArgumentType.STRING, menu: 'directions', defaultValue: "X"}
+                        SIDE: {type: ArgumentType.STRING, menu: 'sides', defaultValue: 'L'},
+                        DIRECTION: {type: ArgumentType.STRING, menu: 'directions', defaultValue: 'X'}
                     }
                 },
                 {
@@ -39,11 +39,11 @@ class Scratch3ESP32JoystickBlocks {
                     blockType: BlockType.BOOLEAN,
                     text: formatMessage({
                         id: 'esp32edujoystick.button',
-                        default: "[SIDE] joystick button pressed?",
+                        default: '[SIDE] joystick button pressed?',
                         description: 'eArm Education block'
                     }),
                     arguments: {
-                        SIDE: {type: ArgumentType.STRING, menu: 'sides', defaultValue: "L"}
+                        SIDE: {type: ArgumentType.STRING, menu: 'sides', defaultValue: 'L'}
                     }
                 },
                 {
@@ -51,7 +51,7 @@ class Scratch3ESP32JoystickBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'esp32edujoystick.result',
-                        default: "joystick last result",
+                        default: 'joystick last result',
                         description: 'eArm Education block'
                     })
                 }
@@ -60,31 +60,43 @@ class Scratch3ESP32JoystickBlocks {
                 sides: {
                     acceptReporters: false,
                     items: [
-                        {text: formatMessage({
-                            id: 'esp32edujoystick.menu.sides.L',
-                            default: "left",
-                            description: 'eArm Education block'
-                        }), value: 'L'},
-                        {text: formatMessage({
-                            id: 'esp32edujoystick.menu.sides.R',
-                            default: "right",
-                            description: 'eArm Education block'
-                        }), value: 'R'}
+                        {
+                            text: formatMessage({
+                                id: 'esp32edujoystick.menu.sides.L',
+                                default: 'left',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'L'
+                        },
+                        {
+                            text: formatMessage({
+                                id: 'esp32edujoystick.menu.sides.R',
+                                default: 'right',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'R'
+                        }
                     ]
                 },
                 directions: {
                     acceptReporters: false,
                     items: [
-                        {text: formatMessage({
-                            id: 'esp32edujoystick.menu.directions.X',
-                            default: "X",
-                            description: 'eArm Education block'
-                        }), value: 'X'},
-                        {text: formatMessage({
-                            id: 'esp32edujoystick.menu.directions.Y',
-                            default: "Y",
-                            description: 'eArm Education block'
-                        }), value: 'Y'}
+                        {
+                            text: formatMessage({
+                                id: 'esp32edujoystick.menu.directions.X',
+                                default: 'X',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'X'
+                        },
+                        {
+                            text: formatMessage({
+                                id: 'esp32edujoystick.menu.directions.Y',
+                                default: 'Y',
+                                description: 'eArm Education block'
+                            }),
+                            value: 'Y'
+                        }
                     ]
                 }
             }

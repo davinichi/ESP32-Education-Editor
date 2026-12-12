@@ -9,7 +9,10 @@ const setup = (model = 'SIYEENOVE_EARM_E1R0000', version = '1.0.0-c3.earm.previe
     const transport = {
         connected: true,
         writer: {},
-        addListener: fn => { listeners.add(fn); return () => listeners.delete(fn); },
+        addListener: fn => {
+            listeners.add(fn);
+            return () => listeners.delete(fn);
+        },
         request: async (cmd, matches) => {
             calls.push(cmd);
             const replies = {
@@ -27,6 +30,13 @@ const setup = (model = 'SIYEENOVE_EARM_E1R0000', version = '1.0.0-c3.earm.previe
                 'BUZZER:BEEP:500': ['BUZZER:BEEP:OK'],
                 'BUZZER:OFF': ['BUZZER:OFF:OK']
             }[cmd] || [];
+            const boundary = /^ARM:SET:([A-D]),(\d+)$/.exec(cmd);
+            const limits = {A: [5, 175], B: [35, 155], C: [5, 175], D: [0, 100]};
+            if (version === '1.0.0-c3.earm.preview.3' && boundary &&
+                limits[boundary[1]].includes(Number(boundary[2]))) {
+                const reply = `ARM:SET:OK:${boundary[1]}:${boundary[2]}:${boundary[2]}:ATTACHED`;
+                if (matches(reply)) return reply;
+            }
             for (const reply of replies) if (matches(reply)) return reply;
             throw new Error('TIMEOUT');
         }
@@ -101,4 +111,39 @@ test('timeout quarantines current connection until reconnect', async t => {
     transport.writer = {};
     transport.connected = true;
     t.equal(await session.joyAxis('L', 'X'), 1234);
+});
+
+test('Preview 3 calibrated boundaries and Preview 2 compatibility', async t => {
+    const {session, calls} = setup('SIYEENOVE_EARM_E1R0000', '1.0.0-c3.earm.preview.3');
+    const limits = {A: [5, 175], B: [35, 155], C: [5, 175], D: [0, 100]};
+    for (const axis of Object.keys(limits)) {
+        const [min, max] = limits[axis];
+        await session.setAngle(axis, min);
+        t.equal(session.results.arm, 'OK');
+        await session.setAngle(axis, max);
+        t.equal(session.results.arm, 'OK');
+        const count = calls.length;
+        await session.setAngle(axis, min - 1);
+        t.equal(session.results.arm, 'PREVIEW_RANGE');
+        await session.setAngle(axis, max + 1);
+        t.equal(session.results.arm, 'PREVIEW_RANGE');
+        t.equal(calls.length, count);
+    }
+    t.ok(calls.includes('ARM:SET:D,0'));
+    const old = setup();
+    await old.session.setAngle('D', 0);
+    t.equal(old.session.results.arm, 'PREVIEW_RANGE');
+    t.same(old.calls, ['SYS:BOARD_MODEL', 'SYS:VERSION']);
+});
+test('reconnect never reuses wider limits for Preview 2', async t => {
+    const modern = setup('SIYEENOVE_EARM_E1R0000', '1.0.0-c3.earm.preview.3');
+    await modern.session.setAngle('D', 0);
+    t.equal(modern.session.results.arm, 'OK');
+    const old = setup();
+    for (const listener of modern.listeners) listener('SYS:DISCONNECTED');
+    modern.transport.writer = {};
+    modern.transport.request = old.transport.request;
+    await modern.session.setAngle('D', 0);
+    t.equal(modern.session.results.arm, 'PREVIEW_RANGE');
+    t.same(old.calls, ['SYS:BOARD_MODEL', 'SYS:VERSION']);
 });

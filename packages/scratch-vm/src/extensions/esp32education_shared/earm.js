@@ -1,15 +1,19 @@
 /**
- * eArm Preview 2: shared Web Serial session.
+ * eArm Firmware Preview 2/3: shared Web Serial session.
  * Inputs, outputs and application logic remain independent.
  */
 const {getTransport} = require('./transport');
 const sessions = new WeakMap();
 const MODEL = 'SYS:BOARD_MODEL:SIYEENOVE_EARM_E1R0000';
-const VERSION = 'SYS:VERSION:1.0.0-c3.earm.preview.2';
-const LIMITS = {A: [80, 100], B: [110, 130], C: [50, 70], D: [85, 95]};
-const validAxis = axis => Object.prototype.hasOwnProperty.call(LIMITS, axis);
+const LIMITS_BY_VERSION = {
+    'SYS:VERSION:1.0.0-c3.earm.preview.2': {A: [80, 100], B: [110, 130], C: [50, 70], D: [85, 95]},
+    'SYS:VERSION:1.0.0-c3.earm.preview.3': {A: [5, 175], B: [35, 155], C: [5, 175], D: [0, 100]}
+};
+const validAxis = axis => axis === 'A' || axis === 'B' || axis === 'C' || axis === 'D';
 const validSide = side => side === 'L' || side === 'R';
-const fail = reason => { throw new Error(reason); };
+const fail = reason => {
+    throw new Error(reason);
+};
 
 class EArmSession {
     constructor (runtime, transport = getTransport(runtime)) {
@@ -17,6 +21,7 @@ class EArmSession {
         this.queue = Promise.resolve();
         this.epoch = 0;
         this.verifiedWriter = null;
+        this.verifiedLimits = null;
         this.invalidWriter = null;
         this.armUsed = false;
         this.buzzerUsed = false;
@@ -25,6 +30,7 @@ class EArmSession {
             if (line === 'SYS:DISCONNECTED' || line === 'SYS:START') {
                 this.epoch++;
                 this.verifiedWriter = null;
+                this.verifiedLimits = null;
                 this.invalidWriter = null;
                 this.armUsed = false;
                 this.buzzerUsed = false;
@@ -55,6 +61,7 @@ class EArmSession {
                 if (error.message === 'TIMEOUT' && this.transport.writer === writer) {
                     this.invalidWriter = writer;
                     this.verifiedWriter = null;
+                    this.verifiedLimits = null;
                 }
                 throw error;
             }
@@ -68,7 +75,10 @@ class EArmSession {
                     const model = await request('SYS:BOARD_MODEL', line => line.startsWith('SYS:BOARD_MODEL:'));
                     if (model !== MODEL) fail('UNSUPPORTED_BOARD');
                     const version = await request('SYS:VERSION', line => line.startsWith('SYS:VERSION:'));
-                    if (version !== VERSION) fail('UNSUPPORTED_FIRMWARE');
+                    if (!Object.prototype.hasOwnProperty.call(LIMITS_BY_VERSION, version)) {
+                        fail('UNSUPPORTED_FIRMWARE');
+                    }
+                    this.verifiedLimits = LIMITS_BY_VERSION[version];
                     this.verifiedWriter = writer;
                 }
                 const value = await action(request);
@@ -115,12 +125,12 @@ class EArmSession {
             this.results.arm = 'INVALID_ARGUMENT';
             return Promise.resolve();
         }
-        const [min, max] = LIMITS[axis];
-        if (angle < min || angle > max) {
-            this.results.arm = 'PREVIEW_RANGE';
-            return Promise.resolve();
-        }
-        return this.armCommand('ARM:SET:' + axis + ',' + angle, 'ARM:SET:OK:' + axis + ':', true);
+        return this.run('arm', async request => {
+            const [min, max] = this.verifiedLimits[axis];
+            if (angle < min || angle > max) fail('PREVIEW_RANGE');
+            this.armUsed = true;
+            await this.expect(request, `ARM:SET:${axis},${angle}`, `ARM:SET:OK:${axis}:`, 'ARM:ERROR:', true);
+        });
     }
 
     release (axis) {
@@ -128,7 +138,7 @@ class EArmSession {
             this.results.arm = 'INVALID_AXIS';
             return Promise.resolve();
         }
-        return this.armCommand('ARM:RELEASE:' + axis, 'ARM:RELEASE:OK:' + axis);
+        return this.armCommand(`ARM:RELEASE:${axis}`, `ARM:RELEASE:OK:${axis}`);
     }
 
     armValue (axis, key, fallback) {
@@ -186,7 +196,7 @@ class EArmSession {
         }
         return this.run('buzzer', async request => {
             this.buzzerUsed = true;
-            await this.expect(request, 'BUZZER:BEEP:' + ms, 'BUZZER:BEEP:OK', 'BUZZER:ERROR:');
+            await this.expect(request, `BUZZER:BEEP:${ms}`, 'BUZZER:BEEP:OK', 'BUZZER:ERROR:');
         });
     }
 

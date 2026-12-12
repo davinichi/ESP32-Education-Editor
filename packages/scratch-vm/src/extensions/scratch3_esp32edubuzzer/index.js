@@ -1,4 +1,4 @@
-/** eArm Preview 2 - ESP32 Buzzer. */
+/** eArm Preview 2/3 - ESP32 Buzzer. */
 const ArgumentType = require('../../extension-support/argument-type');
 const BlockType = require('../../extension-support/block-type');
 const formatMessage = require('format-message');
@@ -14,7 +14,7 @@ class Scratch3ESP32BuzzerBlocks {
             id: 'esp32edubuzzer',
             name: formatMessage({
                 id: 'esp32edubuzzer.name',
-                default: "ESP32 Buzzer",
+                default: 'ESP32 Buzzer',
                 description: 'eArm Education block'
             }),
             color1: '#D97706',
@@ -26,7 +26,7 @@ class Scratch3ESP32BuzzerBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32edubuzzer.beep',
-                        default: "start buzzer for [MS] ms",
+                        default: 'start buzzer for [MS] ms',
                         description: 'eArm Education block'
                     }),
                     arguments: {
@@ -38,7 +38,7 @@ class Scratch3ESP32BuzzerBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'esp32edubuzzer.off',
-                        default: "stop buzzer",
+                        default: 'stop buzzer',
                         description: 'eArm Education block'
                     })
                 },
@@ -47,7 +47,7 @@ class Scratch3ESP32BuzzerBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'esp32edubuzzer.result',
-                        default: "buzzer last result",
+                        default: 'buzzer last result',
                         description: 'eArm Education block'
                     })
                 }
